@@ -1,6 +1,6 @@
 # Heart Disease Risk Classification with Multilayer Perceptron (MLP)
 
-Mini-project for **CM4310 / CM4311 – Artificial Neural Networks & Evolutionary Computing**.
+Mini-project for **CM4311 – Artificial Neural Networks & Evolutionary Computing**.
 
 ## Overview
 
@@ -27,7 +27,7 @@ This project builds, trains, and evaluates a feedforward **Multilayer Perceptron
 ```bash
 uv venv --python 3.12 .venv
 source .venv/bin/activate
-uv pip install tensorflow ucimlrepo scikit-learn pandas numpy matplotlib seaborn jupyter
+uv pip install -r requirements.txt
 ```
 
 ## Reference
