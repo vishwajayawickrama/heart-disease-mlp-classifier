@@ -1,33 +1,40 @@
 # Heart Disease Risk Classification with Multilayer Perceptron (MLP)
 
-Mini-project for **CM4311 – Artificial Neural Networks & Evolutionary Computing**.
+Mini-project for **CM4311: Artificial Neural Networks & Evolutionary Computing**.
 
 ## Overview
 
-This project builds, trains, and evaluates a feedforward **Multilayer Perceptron (MLP)** using **Keras / TensorFlow** in Python to classify patient heart disease risk on the [UCI Heart Disease Dataset (ID=45)](https://archive.ics.uci.edu/dataset/45/heart+disease).
+This project builds, trains, and evaluates a feedforward **Multilayer Perceptron (MLP)** using **Keras / TensorFlow** in Python to classify patient heart disease risk on the [UCI Heart Disease Dataset (ID=45)](https://archive.ics.uci.edu/dataset/45/heart+disease) (303 instances, 13 clinical features, binarized target `num > 0`).
 
-## Structure
+## Repository Contents
 
-- `heart_disease_mlp.ipynb` – End-to-end analysis, preprocessing, Keras/TensorFlow MLP modeling, evaluation, and controlled experiments.
-- `requirements.txt` – Python dependencies.
+- `heart_disease_mlp.ipynb`: End-to-end data inspection, preprocessing, Keras/TensorFlow MLP training, evaluation, and controlled experiments.
+- `requirements.txt`: Python package dependencies.
 
-## Scope & Deliverables
+## Tasks Covered
 
-1. **Data Quality Inspection** – Instance count, feature types, missing values per column, and class distribution.
-2. **Missing Values & Outlier Handling** – Leak-free imputation and numerical distribution/IQR outlier analysis with justification.
-3. **Encoding & Splitting** – Nominal/binary feature encoding and stratified train/validation/test splitting prior to fitting transformers.
-4. **MLP Model (Keras/TensorFlow)** – Feedforward neural network with hidden layer(s), non-linear activation, and binary cross-entropy loss.
-5. **Evaluation** – Test-set confusion matrix, accuracy, precision, recall, F1-score, and clinical interpretation of false negatives vs. false positives.
+1. **Data Quality Inspection**: Total instances (303), feature metadata and dtypes, missing value counts (`ca`: 4, `thal`: 2), and class distributions across all categorical/discrete columns.
+2. **Missing Values & Outlier Analysis**: Median/mode imputation and numerical summary statistics, 1.5 x IQR analysis, and boxplot/histogram inspection.
+3. **Categorical Encoding & Leak-Free Split**: Stratified 70% / 15% / 15% train/validation/test split (`random_state=42`) performed prior to fitting a `ColumnTransformer` (median imputation + `StandardScaler` for numerical/ordinal features, mode imputation for binary features, mode imputation + `OneHotEncoder` for nominal features -> 22 encoded features).
+4. **MLP Model (Keras/TensorFlow)**: Feedforward `Sequential` MLP (22 -> 32 ReLU -> 1 Sigmoid, 769 parameters) trained with Adam (`lr=0.001`), binary cross-entropy loss, and `EarlyStopping(patience=15)`.
+5. **Confusion Matrix & Evaluation Metrics**: Held-out test-set confusion matrix (`TN=18, FP=7, FN=2, TP=19`), Accuracy, Precision, Recall, F1-score, and clinical discussion of false negatives vs. false positives.
 6. **Controlled Experiments**:
-   - **Input Standardization**: Standardized vs. unscaled numerical features (fixed architecture and seed).
-   - **Hidden Layer Width & Depth**: Varying neuron counts (8, 16, 32, 64, 128) and comparing 1 vs. 2 hidden layers to analyze underfitting and overfitting.
+   - **Input Standardization**: Standardized vs. unscaled raw numerical features with fixed architecture `(32,)` and seed (`42`).
+   - **Hidden Layer Width & Depth**: 15 architectures across 9 single-layer widths (`2, 4, 8, 16, 32, 64, 128, 256, 512`) and deeper 2-to-5 hidden-layer networks (`(32, 16)` through `(128, 64, 32, 16, 8)`) analyzing underfitting vs. overfitting.
 
-## Setup
+## Key Results
+
+- **MLP Test Performance (`n = 46`)**: Accuracy `80.43%`, Precision `73.08%`, Recall `90.48%`, F1-Score `80.85%` (converged in 34 epochs, best epoch 19, `Val Loss = 0.4037`).
+- **Input Standardization**: Converged 4.4x faster (34 vs. 150 epochs) with lower validation loss (`0.4037` vs. `0.4502`) and higher validation accuracy (`82.61%` vs. `78.26%`).
+- **Width & Depth Sweep (100 epochs)**: Compact single-layer models generalized best (`(4,)`: `Val Loss = 0.4335`, `Val Acc = 78.26%`; `(8,)`: `Test Acc = 89.13%`, `Test F1 = 0.8837`), while wide (`256`, `512`) and deep (2 to 5 hidden layers) networks reached `100%` training accuracy with severe overfitting (`Val Loss` up to `2.1160`).
+
+## Setup & Usage
 
 ```bash
 uv venv --python 3.12 .venv
 source .venv/bin/activate
 uv pip install -r requirements.txt
+jupyter notebook heart_disease_mlp.ipynb
 ```
 
 ## Reference
