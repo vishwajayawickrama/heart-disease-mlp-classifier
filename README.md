@@ -8,8 +8,7 @@ This project builds, trains, and evaluates a feedforward **Multilayer Perceptron
 
 ## Repository Contents
 
-- `heart_disease_mlp.ipynb`: End-to-end data inspection, preprocessing, Keras/TensorFlow MLP training, evaluation, and controlled experiments.
-- `requirements.txt`: Python package dependencies.
+- `heart_disease_mlp.ipynb`: Standalone end-to-end notebook covering dependency installation, data inspection, preprocessing, Keras/TensorFlow MLP training, evaluation, and controlled experiments.
 
 ## Tasks Covered
 
@@ -30,10 +29,9 @@ This project builds, trains, and evaluates a feedforward **Multilayer Perceptron
 
 ## Setup & Usage
 
+Open and run `heart_disease_mlp.ipynb` directly in Jupyter Notebook, VS Code, or Google Colab — the first code cell installs all required Python packages (`tensorflow`, `ucimlrepo`, `scikit-learn`, `pandas`, `numpy`, `matplotlib`, `seaborn`) automatically.
+
 ```bash
-uv venv --python 3.12 .venv
-source .venv/bin/activate
-uv pip install -r requirements.txt
 jupyter notebook heart_disease_mlp.ipynb
 ```
 
